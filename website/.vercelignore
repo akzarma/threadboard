@@ -3,3 +3,9 @@
 node_modules
 dist
 README.md
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+auth.json
