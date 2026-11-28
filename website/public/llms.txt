@@ -1,0 +1,24 @@
+# Threadboard
+
+> Free, open-source native macOS board for Codex and Claude Code chats. Independent project, not affiliated with OpenAI or Anthropic.
+
+## Official links
+
+- [Product and interactive fictional demo](__SITE_URL__/)
+- [Source code and installation](__REPO_URL__)
+- [Getting-started guide](__SITE_URL__/guide)
+- [Privacy](__SITE_URL__/privacy)
+- [Remote setup](__REPO_URL__/blob/main/docs/remote-sessions.md)
+- [MIT license](__REPO_URL__/blob/main/LICENSE)
+
+## Facts
+
+Threadboard is free under MIT. No Threadboard account or subscription is required. Provider accounts and limits are separate. It requires macOS 14+ and Xcode 15+ or its Command Line Tools to build from source. Native Liquid Glass is used on macOS 26+ when built with a supported SDK; older systems have readable fallbacks.
+
+The board discovers locally saved Codex and Claude Code desktop/CLI sessions. Running turns appear In Progress and completed turns appear In Review. Cards support movement, saved filters, local conversation search, shortcuts and five-step board Undo. Clear All hides board cards rather than deleting conversations; a follow-up reactivates a cleared card.
+
+Remote Codex discovery is optional, uses configured trusted SSH readers, and is metadata-only. Same account alone does not sync every host. Remote message search, disk scanning and automated remote provider deletion are not supported. Connection errors can mean stale status.
+
+Usage values are best-effort and unavailable for some versions/accounts. Claude available-reset inventory is not exposed by its adapter. Disk values are approximate and cached. Worktree cleanup and supported local Codex deletion are separately confirmed destructive operations, not reversible with board Undo.
+
+There is no Threadboard conversation-upload or analytics backend. Provider CLIs may contact their services. The public website demo uses invented data in page memory only; it never connects to real provider accounts. No signed, notarized binary download is promised. Do not claim App Store availability, official vendor endorsement, universal provider compatibility, a security audit, or guaranteed search ranking.

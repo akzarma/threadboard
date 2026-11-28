@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threadboard — Free macOS Board for Codex &amp; Claude Code</title>
+    <meta
+      name="description"
+      content="A free, open-source Mac app to organize Codex and Claude Code chats. See running sessions, review finished work, and keep every AI coding thread in view."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Threadboard" />
+    <meta property="og:title" content="Your AI chats. One clear board." />
+    <meta
+      property="og:description"
+      content="The free, local-first macOS board for Codex and Claude Code. Less tab-hopping. More finishing."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Threadboard, a free Mac board for AI coding chats, illustrated with fictional cards"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Threadboard — Your AI chats. One clear board."
+    />
+    <meta
+      name="twitter:description"
+      content="A free, open-source macOS board for Codex and Claude Code."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/social.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "name": "Threadboard",
+            "url": "__SITE_URL__/",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "__SITE_URL__/#app",
+            "name": "Threadboard",
+            "url": "__SITE_URL__/",
+            "description": "Free, open-source macOS board for organizing Codex and Claude Code chats, reviewing completed turns and tracking local or configured remote sessions.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "macOS 14 or later",
+            "isAccessibleForFree": true,
+            "license": "__REPO_URL__/blob/main/LICENSE",
+            "image": "__SITE_URL__/social.png",
+            "installUrl": "__REPO_URL__#get-started",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "__SITE_URL__/#source",
+            "name": "Threadboard source code",
+            "codeRepository": "__REPO_URL__",
+            "programmingLanguage": "Swift",
+            "license": "__REPO_URL__/blob/main/LICENSE",
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Threadboard really free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Threadboard is free and open source under the MIT license. There is no Threadboard subscription or account. Codex and Claude Code have their own accounts and usage limits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Threadboard upload my conversations?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No conversations are uploaded to a Threadboard service. Local discovery and search run on your Mac. Optional SSH readers send metadata to your Mac. Provider CLIs may contact their own services for usage or explicitly requested actions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it support remote Codex sessions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, through explicitly configured trusted SSH readers. Using the same Codex account on another computer does not automatically expose that computer's history locally."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I install Threadboard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clone the GitHub repository on macOS 14 or later and run scripts/install-macos.sh with Xcode 15 or later or its Command Line Tools installed. Building from source is currently the supported route."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Threadboard home"
+        ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span
+        >Threadboard</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#workflow">Why Threadboard</a><a href="#demo">Try the demo</a
+        ><a href="#faq">FAQ</a>
+      </nav>
+      <a class="button button-small button-dark" href="__REPO_URL__"
+        >Get started <span class="button-price">Free</span
+        ><span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <a class="release-pill" href="__REPO_URL__"
+          ><span class="status-dot" aria-hidden="true"></span>Free, open source,
+          and right at home on Mac<span aria-hidden="true">↗</span></a
+        >
+        <h1 id="hero-title">Your AI chats.<br />One clear board.</h1>
+        <p class="hero-copy">
+          Codex here. Claude Code there. Your attention everywhere.<br
+            class="desktop-break"
+          />
+          Bring your coding chats together, and know what needs you next.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="__REPO_URL__"
+            ><svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" /></svg
+            >Get started — free<span aria-hidden="true">↗</span></a
+          ><a class="button button-quiet" href="#demo"
+            >Take it for a spin<span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <p class="hero-note">
+          macOS 14+ <span aria-hidden="true">·</span> Build from source
+          <span aria-hidden="true">·</span> No account needed
+        </p>
+      </section>
+
+      <section id="demo" class="demo-section" aria-labelledby="demo-heading">
+        <div class="demo-scene">
+          <div class="scene-glow scene-glow-blue" aria-hidden="true"></div>
+          <div class="scene-glow scene-glow-lilac" aria-hidden="true"></div>
+          <div class="demo-window">
+            <div class="window-toolbar">
+              <div class="traffic-lights" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <span class="window-name"
+                ><span class="tiny-mark" aria-hidden="true">▥</span
+                >Threadboard</span
+              ><span class="demo-badge">Interactive demo</span
+              ><button
+                class="icon-button"
+                id="reset-demo"
+                title="Reset fictional demo chats"
+                aria-label="Reset demo"
+              >
+                ↺
+              </button>
+            </div>
+            <div class="demo-topbar">
+              <div
+                class="demo-provider-filter"
+                role="group"
+                aria-label="Filter demo by provider"
+              >
+                <button data-provider="all" aria-pressed="true">All apps</button
+                ><button data-provider="claude" aria-pressed="false">
+                  <span class="provider-star" aria-hidden="true">✳</span>Claude
+                  Code</button
+                ><button data-provider="codex" aria-pressed="false">
+                  <span class="provider-code" aria-hidden="true">⌘</span>Codex
+                </button>
+              </div>
+              <label class="demo-search"
+                ><span aria-hidden="true">⌕</span
+                ><span class="sr-only">Search fictional demo chats</span
+                ><input
+                  id="demo-search"
+                  type="search"
+                  placeholder="Search chats"
+                  maxlength="100"
+                  autocomplete="off" /></label
+              ><button id="simulate-turn" class="demo-new-button">
+                + Simulate a turn
+              </button>
+            </div>
+            <div class="demo-subbar">
+              <div
+                class="demo-location-filter"
+                role="group"
+                aria-label="Filter demo by location"
+              >
+                <button data-location="all" aria-pressed="true">
+                  Everywhere</button
+                ><button data-location="local" aria-pressed="false">
+                  Local</button
+                ><button data-location="remote" aria-pressed="false">
+                  Remote
+                </button>
+              </div>
+              <span class="example-usage"
+                ><span>Claude Code <b>42%</b></span
+                ><span>Codex <b>28%</b></span
+                ><span class="usage-label">Example weekly use</span></span
+              ><button id="undo-demo" class="text-button" disabled>
+                ↶ Undo
+              </button>
+            </div>
+            <div
+              id="demo-columns"
+              class="board-columns"
+              aria-label="Fictional Threadboard board"
+            >
+              <img
+                src="/board-demo.svg"
+                alt="A Threadboard illustration showing fictional coding chats in To Do, In Progress, In Review and Done columns"
+                width="1200"
+                height="640"
+              />
+            </div>
+            <div class="demo-footer">
+              <span
+                ><span class="status-dot" aria-hidden="true"></span>Demo data
+                only. Nothing connects to your accounts.</span
+              ><span id="demo-count">8 fictional chats</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-caption">
+          <div>
+            <h2 id="demo-heading">A little clarity, live.</h2>
+            <p>
+              Search “docs”, filter a provider, drag a card, or simulate a turn.
+            </p>
+          </div>
+          <span class="keyboard-hint"
+            >Hover a card, press <kbd>C</kbd> to mark Done.</span
+          >
+        </div>
+        <p
+          id="demo-announcement"
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
+        <noscript
+          ><p class="section-copy">
+            The illustration uses fictional data. Enable JavaScript to play with
+            the demo; the Mac app works independently.
+          </p></noscript
+        >
+      </section>
+
+      <section
+        id="workflow"
+        class="workflow-section"
+        aria-labelledby="workflow-heading"
+      >
+        <div class="section-heading">
+          <span class="section-label">Made for the in-between</span>
+          <h2 id="workflow-heading">
+            You started five things.<br />Now, finish the right one.
+          </h2>
+          <p>
+            Threadboard is a session manager for Codex and Claude Code.<br
+              class="desktop-break"
+            />Not another agent. Just a better view of the work already
+            happening.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature feature-wide">
+            <div class="feature-visual queue-visual" aria-hidden="true">
+              <div class="mini-row">
+                <span class="mini-dot dot-blue"></span
+                ><span>Refine the settings layout</span
+                ><span class="mini-tag">Working</span>
+              </div>
+              <div class="queue-arrow">↓</div>
+              <div class="mini-row mini-row-ready">
+                <span class="mini-dot dot-teal"></span
+                ><span>Refine the settings layout</span
+                ><span class="mini-tag">Ready to review</span
+                ><span class="mini-check">✓</span>
+              </div>
+            </div>
+            <h3>Let the queue come to you.</h3>
+            <p>
+              Running turns land in In Progress. Finished work moves to In
+              Review. Pick up the exact chat when you are ready.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="feature-visual keys-visual" aria-hidden="true">
+              <kbd>O</kbd><kbd>C</kbd><kbd>⌘ Z</kbd>
+            </div>
+            <h3>A shortcut to done.</h3>
+            <p>
+              Open, move, clear, or undo. Drag from the whole card, or use
+              familiar keyboard controls to keep your flow.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="feature-visual privacy-visual" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="76" height="76" fill="none">
+                <rect
+                  x="17"
+                  y="32"
+                  width="46"
+                  height="35"
+                  rx="12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M27 32v-9a13 13 0 0 1 26 0v9"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <circle cx="40" cy="48" r="3" fill="currentColor" />
+                <path
+                  d="M40 51v6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                /></svg
+              ><span>On your Mac.<br />Under your control.</span>
+            </div>
+            <h3>Your conversations stay yours.</h3>
+            <p>
+              Local discovery and search. No Threadboard cloud inbox, account,
+              or conversation upload. Remote readers are opt-in.
+            </p>
+          </article>
+          <article class="feature feature-wide">
+            <div class="feature-visual connection-visual" aria-hidden="true">
+              <span class="device device-mac">▱<small>Your Mac</small></span
+              ><span class="connection-line"></span
+              ><span class="connection-lock">⌁</span
+              ><span class="connection-line"></span
+              ><span class="device device-remote"
+                >▤<small>Trusted remote</small></span
+              ><span class="connection-label">Optional, metadata-only SSH</span>
+            </div>
+            <h3>A wider view, without the guesswork.</h3>
+            <p>
+              Add a trusted remote Codex host, keep app and terminal sessions
+              distinct, and filter what matters. A dropped connection is
+              shown—not hidden.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="native-section" aria-labelledby="native-heading">
+        <div class="native-copy">
+          <span class="section-label"
+            >A Mac app, not a browser in disguise</span
+          >
+          <h2 id="native-heading">Quietly native.<br />Deliberately light.</h2>
+          <p>
+            SwiftUI, system materials, a compact glass toolbar, and cards you
+            can actually read. Designed for light and dark appearance, with
+            reduced-motion and transparency preferences respected.
+          </p>
+          <a class="inline-link" href="__REPO_URL__/blob/main/docs/design.md"
+            >Read the design notes <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="native-art" aria-hidden="true">
+          <div class="floating-control">
+            <span class="tiny-mark">▥</span><b>Threadboard</b><span>⌕</span
+            ><span class="floating-new">+ New Chat</span>
+          </div>
+          <div class="floating-card">
+            <div class="floating-card-label">
+              ✳ Claude Code <span>•••</span>
+            </div>
+            <h3>Make room for the next good idea</h3>
+            <div class="floating-card-meta">
+              ▱ sample-app <span>Just now</span>
+            </div>
+            <span class="floating-status">✓ Ready to review</span>
+          </div>
+          <span class="native-art-caption"
+            >Native Liquid Glass on macOS 26+.<br />Thoughtful material
+            fallbacks on macOS 14/15.</span
+          >
+        </div>
+      </section>
+
+      <section class="start-section" aria-labelledby="start-heading">
+        <div>
+          <span class="section-label">Yours in a few commands</span>
+          <h2 id="start-heading">Small app.<br />No big commitment.</h2>
+          <p>
+            Open source. No signup. No subscription.<br />Build it on your Mac
+            and make it part of your day.
+          </p>
+          <a class="button button-dark" href="__REPO_URL__"
+            >Get started — free <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="install-terminal">
+          <div class="terminal-heading">
+            <span>Install from source</span
+            ><button id="copy-install" class="copy-button">
+              Copy commands
+            </button>
+          </div>
+          <pre><code>git clone https://github.com/akzarma/threadboard.git
+cd threadboard
+./scripts/install-macos.sh</code></pre>
+          <p>
+            Requires macOS 14+ and Xcode 15+ / Command Line Tools.<br />Codex
+            and Claude Code are installed separately.
+          </p>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section" aria-labelledby="faq-heading">
+        <div class="faq-intro">
+          <span class="section-label">A few good questions</span>
+          <h2 id="faq-heading">Before you<br />make some space.</h2>
+          <a class="inline-link" href="/guide"
+            >Read the getting-started guide <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is Threadboard really free?</summary>
+            <p>
+              Yes. Threadboard is free and open source under the MIT license. No
+              Threadboard subscription or account. Codex and Claude Code have
+              their own accounts and usage limits.
+            </p>
+          </details>
+          <details>
+            <summary>Does Threadboard upload my conversations?</summary>
+            <p>
+              No conversations are uploaded to a Threadboard service. Local
+              discovery and search run on your Mac. Optional SSH readers send
+              metadata to your Mac. Provider CLIs may contact their own services
+              for account usage or explicitly requested actions.
+              <a href="/privacy">Read the privacy details.</a>
+            </p>
+          </details>
+          <details>
+            <summary>Does it support remote Codex sessions?</summary>
+            <p>
+              Yes, through explicitly configured trusted SSH readers. The same
+              Codex account on another computer does not automatically expose
+              that computer’s history locally.
+              <a href="__REPO_URL__/blob/main/docs/remote-sessions.md"
+                >Remote setup guide.</a
+              >
+            </p>
+          </details>
+          <details>
+            <summary>How do I install Threadboard?</summary>
+            <p>
+              Clone the GitHub repository on macOS 14 or later and run
+              <code>./scripts/install-macos.sh</code> with Xcode 15+ or its
+              Command Line Tools installed. Building from source is currently
+              the supported route; we do not advertise an unsigned DMG as a
+              ready-to-open download.
+            </p>
+          </details>
+          <details>
+            <summary>Does Clear All delete the original chats?</summary>
+            <p>
+              No. Clear All only hides cards on the board. A follow-up brings a
+              cleared chat back. Provider archive/delete and worktree cleanup
+              are separate, confirmed actions; board Undo cannot reverse them.
+            </p>
+          </details>
+          <details>
+            <summary>Is the demo connected to my real accounts?</summary>
+            <p>
+              Not at all. Every card, usage figure and folder in this demo is
+              invented. All interactions stay in this page’s memory. Reload or
+              Reset demo to start over.
+            </p>
+          </details>
+          <details>
+            <summary>Is it made by OpenAI or Anthropic?</summary>
+            <p>
+              No. Threadboard is an independent community project, not
+              affiliated with or endorsed by either company. Provider interfaces
+              can change, and some features may need updates as they do.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing-section">
+        <span class="brand-mark closing-mark" aria-hidden="true"
+          ><i></i><i></i><i></i
+        ></span>
+        <h2>Good work deserves<br />a clear place to land.</h2>
+        <a class="button button-primary" href="__REPO_URL__"
+          >Make room. Get Threadboard — free
+          <span aria-hidden="true">↗</span></a
+        >
+        <p>Built for your Mac. Open for everyone.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="/"
+        ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span
+        >Threadboard</a
+      >
+      <p>Free, independent, and open source.</p>
+      <nav aria-label="Footer">
+        <a href="__REPO_URL__">GitHub ↗</a><a href="/guide">Guide</a
+        ><a href="/privacy">Privacy</a
+        ><a href="__REPO_URL__/blob/main/LICENSE">MIT license</a>
+      </nav>
+    </footer>
+  </body>
+</html>

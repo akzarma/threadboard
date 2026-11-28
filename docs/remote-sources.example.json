@@ -1,0 +1,10 @@
+[
+  {
+    "hostId": "remote-control:REPLACE_WITH_YOUR_HOST_ID",
+    "sshAlias": "codex-remote",
+    "readerPath": "/home/developer/.local/share/threadboard/codex-remote-reader.py",
+    "label": "My remote Codex host",
+    "surface": "app",
+    "location": "remote"
+  }
+]

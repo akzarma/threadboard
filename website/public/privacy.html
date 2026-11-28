@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Privacy — Threadboard</title>
+    <meta
+      name="description"
+      content="How Threadboard handles local chats, optional remote metadata, provider account usage and the fictional website demo."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="__SITE_URL__/privacy" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/"
+        ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span
+        >Threadboard</a
+      >
+      <nav aria-label="Navigation">
+        <a href="/guide">Guide</a><a href="/#demo">Try the demo</a>
+      </nav>
+      <a class="button button-small button-dark" href="__REPO_URL__"
+        >Get started — free ↗</a
+      >
+    </header>
+    <main id="main" class="document">
+      <span class="section-label">Plain-language privacy</span>
+      <h1>Your chats are not<br />our product.</h1>
+      <p>
+        Threadboard is an independent, local-first macOS app. It does not run a
+        service that collects your conversations or a Threadboard analytics
+        backend.
+      </p>
+      <h2>The Mac app</h2>
+      <p>
+        Discovery and local search read session history already saved on your
+        Mac. Board placements and Undo are stored in your local Application
+        Support directory; filters are stored in macOS preferences. These can
+        contain sensitive information. Keep them private and out of public
+        issues or screenshots.
+      </p>
+      <p>
+        Account usage is requested through your existing Codex or Claude Code
+        CLI sign-in. Those CLIs can contact their providers. Explicitly
+        requested provider actions can also contact provider services; the
+        providers' own policies apply. Threadboard does not create model turns
+        for the purpose of measuring usage, buy credits or redeem resets.
+      </p>
+      <h2>Optional remote readers</h2>
+      <p>
+        You can configure trusted SSH hosts to send session identities, titles,
+        directories and turn/status metadata to your Mac. Message bodies,
+        credentials and tool outputs are not included in that feed. The host
+        configuration remains on your Mac; it is not sent to this website.
+      </p>
+      <h2>This website and its demo</h2>
+      <p>
+        The website adds no analytics, advertising cookies, tracking pixels or
+        account connections. The interactive board uses invented chats, usage
+        percentages and folders. Demo state stays in page memory and is
+        discarded on reload. The Copy commands button writes only the displayed
+        installation commands to your clipboard after you click it.
+      </p>
+      <p>
+        The hosting provider, Vercel, processes ordinary web requests and may
+        keep operational/security logs under its own policies. Links to GitHub
+        or other sites take you to those services. This website does not ask for
+        provider tokens, SSH keys or your conversation history.
+      </p>
+      <h2>Destructive actions are separate</h2>
+      <p>
+        Clear All hides cards on the board; it does not delete original chats.
+        Worktree cleanup and supported provider archive/delete actions require
+        separate confirmation. They can affect your files or provider history
+        and cannot be reversed with board Undo. Keep backups of important work.
+      </p>
+      <h2>Reporting a problem</h2>
+      <p>
+        Use invented data in reports. Never post real chat content, board files,
+        machine addresses, account responses or credentials. Read
+        <a href="__REPO_URL__/blob/main/SECURITY.md"
+          >the security reporting guidance</a
+        >
+        before sharing anything sensitive.
+      </p>
+      <a class="inline-link" href="/">Back to Threadboard ↗</a>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="/">Threadboard</a>
+      <p>Free, independent, and open source.</p>
+      <nav aria-label="Footer">
+        <a href="__REPO_URL__">GitHub ↗</a><a href="/guide">Guide</a
+        ><a href="__REPO_URL__/blob/main/LICENSE">MIT license</a>
+      </nav>
+    </footer>
+  </body>
+</html>

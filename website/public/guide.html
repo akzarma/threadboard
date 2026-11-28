@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Organize Codex &amp; Claude Code Chats on Mac — Threadboard Guide
+    </title>
+    <meta
+      name="description"
+      content="Install Threadboard and organize local and remote Codex and Claude Code sessions with a native Mac Kanban board, review queue, saved filters and shortcuts."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="__SITE_URL__/guide" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Organize Codex and Claude Code chats on Mac",
+        "url": "__SITE_URL__/guide",
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Threadboard",
+          "operatingSystem": "macOS 14 or later",
+          "applicationCategory": "DeveloperApplication"
+        },
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/"
+        ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span
+        >Threadboard</a
+      >
+      <nav aria-label="Navigation">
+        <a href="/#demo">Try the demo</a><a href="/privacy">Privacy</a>
+      </nav>
+      <a class="button button-small button-dark" href="__REPO_URL__"
+        >Get started — free ↗</a
+      >
+    </header>
+    <main id="main" class="document">
+      <span class="section-label">Getting started</span>
+      <h1>A calmer way to manage<br />your coding chats.</h1>
+      <p>
+        Threadboard is a free, open-source macOS session board for developers
+        using Codex, Claude Code, or both. It reads saved local session activity
+        and shows what is running, ready for review, or finished. It is a
+        companion to the providers, not a replacement coding agent.
+      </p>
+      <h2>Install from GitHub</h2>
+      <p>
+        You need macOS 14 or later and Xcode 15+ or its Command Line Tools.
+        Install your coding providers separately and sign in through them. Then
+        run:
+      </p>
+      <pre><code>git clone https://github.com/akzarma/threadboard.git
+cd threadboard
+./scripts/install-macos.sh</code></pre>
+      <p>
+        The script builds for your Mac, signs locally, and installs to
+        <code>~/Applications/Threadboard.app</code>. No administrator password
+        or Threadboard account is required. Quit a running copy before updating.
+        The supported route is source installation, not a promised notarized DMG
+        download.
+      </p>
+      <h2>Use a review queue instead of another tab</h2>
+      <p>
+        A running provider turn appears in <strong>In Progress</strong>. A
+        completed turn moves to <strong>In Review</strong>, including turns
+        completed while Threadboard was closed. Open the exact chat, check the
+        result, and mark the card Done. The most recently active work sorts
+        first.
+      </p>
+      <p>
+        Drag cards from their title, details or padding, use a card menu, or
+        hover a card and press C to mark Done. O opens it, B parks it in
+        Backlog, and A returns it to provider-following status. Cmd-Z restores
+        up to five board actions. Canceling on the board does not stop a running
+        provider turn.
+      </p>
+      <h2>Find local, terminal and remote work</h2>
+      <p>
+        Search local chat titles, folders and conversation text. Provider, date,
+        interface and location filters combine; your selections survive
+        reopening. Use quotes for an exact phrase. Remote cards support title
+        and folder search only, not remote message-content search.
+      </p>
+      <p>
+        Using the same Codex account on an AWS machine or another computer does
+        not make that history local. To include it, configure a trusted SSH
+        metadata reader using the
+        <a href="__REPO_URL__/blob/main/docs/remote-sessions.md"
+          >remote-session guide</a
+        >. Connection errors are visible; old cards may be stale while a host is
+        disconnected.
+      </p>
+      <h2>Know what clearing means</h2>
+      <p>
+        Clear All in Done or Canceled hides visible board cards; it does not
+        erase provider history or reclaim disk space. A follow-up in a cleared
+        chat brings it back when new activity is detected. Your filters still
+        apply. If a short turn finishes between refreshes, the card can return
+        directly to In Review.
+      </p>
+      <p>
+        Provider deletion and worktree cleanup are separate, confirmed
+        destructive actions. They are not reversible with board Undo. Native
+        local Codex actions use provider APIs; unsupported or remote actions are
+        manual handoffs. Keep backups.
+      </p>
+      <h2>Understand the limits</h2>
+      <p>
+        Provider file formats, deep links and CLI usage interfaces can change.
+        Some account usage values are unavailable. Disk estimates are
+        approximate and cached. A transcript cannot always prove that an old
+        session is still running, so uncertain states are marked for a check
+        instead of silently reported as success.
+      </p>
+      <p>
+        Threadboard is pre-1.0 software, not a complete account-wide inbox or
+        backup tool. Read the <a href="__REPO_URL__">full README</a> and
+        <a href="/privacy">privacy details</a>, or
+        <a href="/#demo">try the fictional demo</a> without connecting any
+        account.
+      </p>
+      <a class="button button-primary" href="__REPO_URL__"
+        >Get started — free ↗</a
+      >
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="/">Threadboard</a>
+      <p>Free, independent, and open source.</p>
+      <nav aria-label="Footer">
+        <a href="__REPO_URL__">GitHub ↗</a><a href="/privacy">Privacy</a
+        ><a href="__REPO_URL__/blob/main/LICENSE">MIT license</a>
+      </nav>
+    </footer>
+  </body>
+</html>
