@@ -22,6 +22,16 @@
     });
   }
   if (location.origin !== site || !pages.has(location.pathname) || !enabled()) return;
+  // Vercel reads the browser's referrer; withhold an event rather than send a
+  // referring URL that contains query or fragment data.
+  if (document.referrer) {
+    try {
+      const referral = new URL(document.referrer);
+      if (referral.search || referral.hash) return;
+    } catch {
+      return;
+    }
+  }
   window.va = function () {
     (window.vaq = window.vaq || []).push(arguments);
   };
