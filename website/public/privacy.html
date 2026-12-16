@@ -59,8 +59,10 @@
       </p>
       <h2>This website and its demo</h2>
       <p>
-        The website adds no analytics, advertising cookies, tracking pixels or
-        account connections. The interactive board uses invented chats, usage
+        The website uses no advertising cookies or account connections. Optional
+        Vercel Web Analytics counts visits, public pages and referring sites
+        only if you opt in below. The setting is stored in this browser.
+        We do not send URL queries or fragments, demo actions, or app data. The interactive board uses invented chats, usage
         percentages and folders. Demo state stays in page memory and is
         discarded on reload. The Copy commands button writes only the displayed
         installation commands to your clipboard after you click it.
@@ -71,6 +73,11 @@
         or other sites take you to those services. This website does not ask for
         provider tokens, SSH keys or your conversation history.
       </p>
+      <label>
+        <input type="checkbox" data-website-analytics />
+        Allow optional website analytics
+      </label>
+      <p>The preference applies to later visits. You can turn it off here at any time.</p>
       <h2>Destructive actions are separate</h2>
       <p>
         Clear All hides cards on the board; it does not delete original chats.
@@ -97,5 +104,6 @@
         ><a href="__REPO_URL__/blob/main/LICENSE">MIT license</a>
       </nav>
     </footer>
+    <script defer src="/website-analytics.js"></script>
   </body>
 </html>
